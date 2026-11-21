@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Select Mini Menu</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="10.5" cy="10.5" r="5.5" />
+            <line x1="14.8" y1="14.8" x2="19.5" y2="19.5" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Quick Select</h1>
+          <p class="subtitle">Edge-style selection menu</p>
+        </div>
+      </div>
+
+      <label class="switch" title="Enable or disable mini menu globally">
+        <input type="checkbox" id="toggle-enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <main class="content" id="settings-body">
+      <section class="card site-card" id="current-site-card" hidden>
+        <div class="row">
+          <div class="row-text">
+            <span class="label">This site</span>
+            <span class="hint host-name" id="current-site-host"></span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-current-site" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Appearance</h2>
+
+        <div class="field">
+          <span class="label">Layout</span>
+          <div class="segmented" role="radiogroup" aria-label="Menu layout">
+            <button type="button" class="seg-btn" data-setting="layout" data-value="vertical">Vertical</button>
+            <button type="button" class="seg-btn" data-setting="layout" data-value="horizontal">Horizontal</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label">Theme</span>
+          <div class="segmented" role="radiogroup" aria-label="Menu theme">
+            <button type="button" class="seg-btn" data-setting="theme" data-value="dark">Dark</button>
+            <button type="button" class="seg-btn" data-setting="theme" data-value="light">Light</button>
+            <button type="button" class="seg-btn" data-setting="theme" data-value="auto">Auto</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Search &amp; Behavior</h2>
+
+        <div class="field">
+          <label class="label" for="select-engine">Search engine</label>
+          <select id="select-engine" class="select">
+            <option value="google">Google</option>
+            <option value="bing">Bing</option>
+            <option value="duckduckgo">DuckDuckGo</option>
+            <option value="perplexity">Perplexity</option>
+            <option value="youtube">YouTube</option>
+            <option value="wikipedia">Wikipedia</option>
+            <option value="custom">Custom URL…</option>
+          </select>
+        </div>
+
+        <div class="field" id="custom-url-field" hidden>
+          <label class="label" for="input-custom-url">Custom search URL</label>
+          <input
+            type="url"
+            id="input-custom-url"
+            class="text-input"
+            placeholder="https://www.google.com/search?q=%s"
+          />
+          <span class="hint">Use <code>%s</code> where the selected text should go.</span>
+        </div>
+
+        <div class="row">
+          <div class="row-text">
+            <span class="label">Open in background tab</span>
+            <span class="hint">Stay on current page when searching</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-background" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="row">
+          <div class="row-text">
+            <span class="label">Show in text inputs</span>
+            <span class="hint">Allow menu in text boxes (never passwords)</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-inputs" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="card" id="disabled-sites-card" hidden>
+        <div class="section-header">
+          <h2 class="section-title">Hidden sites</h2>
+          <button type="button" class="link-btn" id="clear-disabled-sites">Clear all</button>
+        </div>
+        <ul class="site-list" id="disabled-sites-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="../shared/defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
